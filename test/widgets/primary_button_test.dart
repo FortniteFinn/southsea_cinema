@@ -18,7 +18,7 @@ void main() {
     expect(find.text('Book Now'), findsOneWidget);
   });
 
-  testWidgets('PrimaryButton invokes onPressed when tapped',
+  testWidgets('PrimaryButton enables onPressed when tapped',
       (WidgetTester tester) async {
     bool wasPressed = false;
 

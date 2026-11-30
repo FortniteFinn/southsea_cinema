@@ -16,6 +16,7 @@ class BasketView extends StatefulWidget {
 
 class _BasketViewState extends State<BasketView> {
   String _confirmationMessage = '';
+  final double _serviceCharge = 4.00;
 
   Widget _buildEmptyState() {
     return const Center(
@@ -117,14 +118,15 @@ class _BasketViewState extends State<BasketView> {
     }
 
     children.add(const SizedBox(height: 24));
-    children.add(_buildTotalRow('Service Charge','£4.00',));
-    children.add(
-      _buildTotalRow(
-        'Total Due',
-        '£${basket.getTotal().toStringAsFixed(2)}',
-        emphasise: true,
-      ),
-    );
+    children.add(_buildTotalRow(
+      'Service Charge',
+      '£${_serviceCharge.toStringAsFixed(2)}',
+    ));
+    children.add(_buildTotalRow(
+      'Total Due',
+      '£${(basket.getTotal() + _serviceCharge).toStringAsFixed(2)}',
+      emphasise: true,
+    ));
     children.add(
       PrimaryButton(
         label: 'Update Order',

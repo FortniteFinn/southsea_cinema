@@ -29,7 +29,7 @@ class BasketRepository {
       total += item.lineTotal;
     }
 
-    return total + 4;
+    return total;
   }
 
   void clear() {
