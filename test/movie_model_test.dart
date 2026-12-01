@@ -44,6 +44,48 @@ void main() {
       expect(movie.formattedPrice, '£5.00');
     });
 
-  
+    test('converts JSON data into a Movie and back into JSON', () {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 'spiderman',
+        'title': 'Spider-Man',
+        'synopsis': 'A teenager gains spider-like abilities.',
+        'description': 'Peter Parker becomes Spider-Man.',
+        'time': '18:00 December 1st 2026',
+        'age': '12A',
+        'price': 5.25,
+        'imagePath': 'assets/images/spiderman.jpg',
+      };
+
+      final Movie movie = Movie.fromJson(data);
+
+      expect(movie.id, 'spiderman');
+      expect(movie.title, 'Spider-Man');
+      expect(movie.synopsis, 'A teenager gains spider-like abilities.');
+      expect(movie.description, 'Peter Parker becomes Spider-Man.');
+      expect(movie.time, '18:00 December 1st 2026');
+      expect(movie.age, '12A');
+      expect(movie.price, 5.25);
+      expect(movie.imagePath, 'assets/images/spiderman.jpg');
+
+      expect(movie.toJson(), data);
+    });
+
+    test('converts a whole-number JSON price into a double', () {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 'batman',
+        'title': 'Batman Begins',
+        'synopsis': 'Bruce Wayne returns to Gotham City.',
+        'description': 'Bruce Wayne becomes the Dark Knight.',
+        'time': '19:00 December 1st 2026',
+        'age': '12A',
+        'price': 5,
+        'imagePath': 'assets/images/batman.jpg',
+      };
+
+      final Movie movie = Movie.fromJson(data);
+
+      expect(movie.price, 5.0);
+      expect(movie.price, isA<double>());
+    });
   });
 }
