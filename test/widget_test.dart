@@ -2,12 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/main.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/views/home_view.dart';
-import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:flutter/services.dart';
+import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   setUp(() {
     rootBundle.clear();
+    BasketRepository.instance.clear();
   });
   group('Movie model tests', () {
     test('creates Movie instance with given properties', () {
@@ -68,6 +70,79 @@ void main() {
       await tester.scrollUntilVisible(find.text('Alien Romulus'), 500);
       expect(find.text('Alien Romulus'), findsOneWidget);
       expect(find.text('Book Now'), findsAtLeastNWidgets(1));
+    });
+
+    testWidgets('Completes the booking flow using JSON movies',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.pumpAndSettle();
+
+      // Open Batman Begins
+      await tester.tap(find.text('Book Now').first);
+      await tester.pumpAndSettle();
+
+      // Add the first ticket
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -400),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Add to Order'));
+      await tester.pumpAndSettle();
+
+      // Return to HomeView using the drawer
+      // Return to HomeView using the drawer
+      await tester.tap(find.byTooltip('Open navigation menu'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+
+      // Open Batman Begins again
+      await tester.tap(find.text('Book Now').first);
+      await tester.pumpAndSettle();
+
+      // Add another ticket
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -400),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Add to Order'));
+      await tester.pumpAndSettle();
+
+      // Open the navigation drawer
+      await tester.tap(find.byTooltip('Open navigation menu'));
+      await tester.pumpAndSettle();
+
+      // Open My Basket
+      await tester.tap(find.text('My Basket'));
+      await tester.pumpAndSettle();
+
+      // Check basket contents
+      expect(find.text('MY ORDER'), findsOneWidget);
+      expect(BasketRepository.instance.getItems().length, 2);
+
+      // Remove one entry
+      await tester.tap(find.byIcon(Icons.delete_outline).first);
+      await tester.pumpAndSettle();
+
+      expect(BasketRepository.instance.getItems().length, 1);
+
+      // Complete checkout
+      await tester.tap(find.text('Update Order'));
+      await tester.pumpAndSettle();
+
+      // Check checkout succeeded
+      expect(find.text('Your basket is empty'), findsOneWidget);
+      expect(
+        find.text('Thanks, your tickets have been purchased'),
+        findsOneWidget,
+      );
+
+      expect(BasketRepository.instance.getItems(), isEmpty);
     });
   });
 }

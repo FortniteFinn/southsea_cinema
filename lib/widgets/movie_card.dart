@@ -51,10 +51,7 @@ class MovieCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
-                    movie.description,
-                    style: cinemaBodyStyle
-                  ),
+                  child: Text(movie.description, style: cinemaBodyStyle),
                 ),
               ],
             ),
@@ -64,10 +61,7 @@ class MovieCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "BOOK TICKETS",
-                  style: cinemaBodyStyle
-                ),
+                Text("BOOK TICKETS", style: cinemaBodyStyle),
               ],
             ),
             const SizedBox(
@@ -76,11 +70,9 @@ class MovieCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  movie.time,
-                  style: cinemaBodyStyle
-                ),
-                PrimaryButton(label: 'Book Now',
+                Text(movie.time, style: cinemaBodyStyle),
+                PrimaryButton(
+                  label: 'Book Now',
                   onPressed: () {
                     Navigator.push(
                       context,

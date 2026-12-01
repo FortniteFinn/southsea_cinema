@@ -6,12 +6,11 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback onPressed;
   final Color backgroundColor;
 
-  const PrimaryButton({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.backgroundColor = cinemaBrand
-  });
+  const PrimaryButton(
+      {super.key,
+      required this.label,
+      required this.onPressed,
+      this.backgroundColor = cinemaBrand});
 
   @override
   Widget build(BuildContext context) {

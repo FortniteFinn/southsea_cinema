@@ -1,4 +1,3 @@
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/models/ticket_item.dart';
@@ -7,8 +6,10 @@ import 'package:southsea_cinema/repositories/basket_repository.dart';
 const Movie batman = Movie(
   id: 'batman',
   title: 'Batman Begins',
-  synopsis: "After witnessing his parents' murder as a child, Bruce Wayne returns to Gotham City.",
-  description: 'Bruce Wayne must overcome his fears and become the Dark Knight.',
+  synopsis:
+      "After witnessing his parents' murder as a child, Bruce Wayne returns to Gotham City.",
+  description:
+      'Bruce Wayne must overcome his fears and become the Dark Knight.',
   time: '19:00 December 1st 2026',
   age: '12A',
   price: 5.00,
@@ -18,7 +19,8 @@ const Movie batman = Movie(
 const Movie angryBirds = Movie(
   id: 'angry_birds',
   title: 'Angry Birds',
-  synopsis: 'On an island inhabited entirely by flightless birds, the short-tempered Red struggles to fit in.',
+  synopsis:
+      'On an island inhabited entirely by flightless birds, the short-tempered Red struggles to fit in.',
   description: 'Join Red, Chuck and Bomb in a hilarious animated adventure.',
   time: '13:00 December 6th 2026',
   age: 'PG',

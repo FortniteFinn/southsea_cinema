@@ -1,4 +1,3 @@
-
 import 'package:southsea_cinema/models/ticket_item.dart';
 
 class BasketRepository {

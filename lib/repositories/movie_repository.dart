@@ -11,7 +11,7 @@ class MovieRepository {
     if (cachedMovies != null) {
       return cachedMovies;
     }
-    
+
     return const [
       Movie(
         id: 'batman',
