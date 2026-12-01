@@ -3,8 +3,12 @@ import 'package:southsea_cinema/main.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
+import 'package:flutter/services.dart';
 
 void main() {
+  setUp(() {
+    rootBundle.clear();
+  });
   group('Movie model tests', () {
     test('creates Movie instance with given properties', () {
       const movie = Movie(
@@ -56,6 +60,7 @@ void main() {
     testWidgets('Displays movie cards with titles and booking buttons',
         (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.pumpAndSettle();
       expect(find.text('Batman Begins'), findsOneWidget);
       expect(find.text('Book Now'), findsAtLeastNWidgets(1));
       expect(find.text('Angry Birds'), findsOneWidget);
